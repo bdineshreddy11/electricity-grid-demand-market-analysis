@@ -1,0 +1,476 @@
+2. Overall electricity demand
+1. Total Demand MW
+Total Demand MW =
+SUM(factelectricitydemand[demand_mw])
+
+
+2. Average Demand MW
+Average Demand MW =
+AVERAGE(factelectricitydemand[demand_mw])
+
+
+3. Maximum Demand MW
+Maximum Demand MW =
+MAX(factelectricitydemand[demand_mw])
+
+
+4. Minimum Demand MW
+Minimum Demand MW =
+MIN(factelectricitydemand[demand_mw])
+
+
+5. Total Records
+Total Records =
+COUNTROWS(factelectricitydemand)
+
+
+6. Records with Demand
+Records with Demand =
+COUNT(factelectricitydemand[demand_mw])
+
+
+7. Missing Demand Records
+Missing Demand Records =
+[Total Records] - [Records with Demand]
+
+
+8. Demand Data Completeness %
+Demand Data Completeness % =
+DIVIDE([Records with Demand], [Total Records], 0) * 100
+
+
+3. State-wise demand analysis
+These measures work with dimstate[state_name] in a visual.
+
+9. State-wise Demand
+State-wise Demand MW =
+[Total Demand MW]
+
+
+10. State Average Demand
+State Average Demand MW =
+[Average Demand MW]
+
+
+11. Highest State Demand
+Highest State Demand MW =
+MAXX(
+    VALUES(dimstate[state_name]),
+    [Total Demand MW]
+)
+
+
+12. Lowest State Demand
+Lowest State Demand MW =
+MINX(
+    FILTER(
+        VALUES(dimstate[state_name]),
+        NOT ISBLANK([Total Demand MW])
+    ),
+    [Total Demand MW]
+)
+
+
+13. Number of States with Records
+States with Records =
+CALCULATE(
+    DISTINCTCOUNT(factelectricitydemand[state_key]),
+    dimstate[geography_type] <> "Aggregate",
+    dimstate[state_name] <> "Unknown"
+)
+
+
+14. State Demand Ranking
+State Demand Rank =
+IF(
+    ISINSCOPE(dimstate[state_name]),
+    RANKX(
+        FILTER(
+            ALLSELECTED(dimstate[state_name]),
+            CALCULATE(
+                SELECTEDVALUE(dimstate[geography_type])
+            ) <> "Aggregate"
+                && dimstate[state_name] <> "Unknown"
+        ),
+        [Total Demand MW],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+
+4. Peak demand analysis
+Your actual column name is peak_mw.
+
+15. Maximum Peak Demand
+Maximum Peak MW =
+MAX(factelectricitydemand[peak_mw])
+
+
+16. Average Peak Demand
+Average Peak MW =
+AVERAGE(factelectricitydemand[peak_mw])
+
+
+17. Minimum Peak Demand
+Minimum Peak MW =
+MIN(factelectricitydemand[peak_mw])
+
+
+18. Total Peak Records
+Peak Records =
+COUNT(factelectricitydemand[peak_mw])
+
+
+19. Demand Compared with Peak
+Demand vs Peak Difference MW =
+SUMX(
+    factelectricitydemand,
+    factelectricitydemand[peak_mw]
+        - factelectricitydemand[demand_mw]
+)
+
+
+20. Average Peak-Demand Difference
+Average Peak-Demand Difference MW =
+AVERAGEX(
+    factelectricitydemand,
+    factelectricitydemand[peak_mw]
+        - factelectricitydemand[demand_mw]
+)
+
+
+21. Demand-to-Peak Ratio
+Demand to Peak Ratio % =
+DIVIDE(
+    [Total Demand MW],
+    SUM(factelectricitydemand[peak_mw]),
+    0
+) * 100
+
+
+5. Date-wise and time analysis
+These measures use your dimdate table.
+
+22. Year-wise Demand
+Year-wise Demand MW =
+[Total Demand MW]
+
+
+23. Monthly Demand
+Monthly Demand MW =
+[Total Demand MW]
+
+
+24. Daily Average Demand
+Daily Average Demand MW =
+AVERAGEX(
+    VALUES(dimdate[full_date]),
+    [Total Demand MW]
+)
+
+
+25. Previous Month Demand
+Previous Month Demand MW =
+CALCULATE(
+    [Total Demand MW],
+    DATEADD(dimdate[full_date], -1, MONTH)
+)
+
+
+26. Month-over-Month Demand Change
+MoM Demand Change MW =
+[Total Demand MW] - [Previous Month Demand MW]
+
+
+27. Month-over-Month Growth %
+MoM Demand Growth % =
+DIVIDE(
+    [MoM Demand Change MW],
+    [Previous Month Demand MW],
+    0
+) * 100
+
+
+28. Previous Year Demand
+Previous Year Demand MW =
+CALCULATE(
+    [Total Demand MW],
+    SAMEPERIODLASTYEAR(dimdate[full_date])
+)
+
+
+29. Year-over-Year Demand Change
+YoY Demand Change MW =
+[Total Demand MW] - [Previous Year Demand MW]
+
+
+30. Year-over-Year Growth %
+YoY Demand Growth % =
+DIVIDE(
+    [YoY Demand Change MW],
+    [Previous Year Demand MW],
+    0
+) * 100
+
+
+31. Year-to-Date Demand
+YTD Demand MW =
+TOTALYTD(
+    [Total Demand MW],
+    dimdate[full_date]
+)
+
+
+32. Month-to-Date Demand
+MTD Demand MW =
+TOTALMTD(
+    [Total Demand MW],
+    dimdate[full_date]
+)
+
+
+6. Source-wise analysis
+Use dimsource[source_name] in your visual.
+
+33. Source-wise Demand
+Source-wise Demand MW =
+[Total Demand MW]
+
+
+34. Records by Source
+Records by Source =
+COUNTROWS(factelectricitydemand)
+
+
+35. Number of Sources with Records
+Sources with Records =
+DISTINCTCOUNT(factelectricitydemand[source_key])
+
+
+36. Source-wise Average Demand
+Source Average Demand MW =
+[Average Demand MW]
+
+
+37. Source-wise Maximum Demand
+Source Maximum Demand MW =
+[Maximum Demand MW]
+
+
+7. Electricity frequency analysis
+38. Average Frequency
+Average Frequency Hz =
+AVERAGE(factelectricitydemand[frequency_hz])
+
+
+39. Maximum Frequency
+Maximum Frequency Hz =
+MAX(factelectricitydemand[frequency_hz])
+
+
+40. Minimum Frequency
+Minimum Frequency Hz =
+MIN(factelectricitydemand[frequency_hz])
+
+
+41. Frequency Records
+Frequency Records =
+COUNT(factelectricitydemand[frequency_hz])
+
+
+8. Data availability and quality
+42. Records with Peak Demand
+Records with Peak =
+COUNT(factelectricitydemand[peak_mw])
+
+
+43. Records with Frequency
+Records with Frequency =
+COUNT(factelectricitydemand[frequency_hz])
+
+
+44. Records with Collection Timestamp
+Records with Collection Timestamp =
+COUNT(factelectricitydemand[collected_at])
+
+
+45. Records with Observation Timestamp
+Records with Observation Timestamp =
+COUNT(factelectricitydemand[observation_timestamp])
+
+
+46. Missing Peak Records
+Missing Peak Records =
+[Total Records] - [Records with Peak]
+
+
+47. Missing Frequency Records
+Missing Frequency Records =
+[Total Records] - [Records with Frequency]
+
+
+48. Latest Collection Timestamp
+Latest Collection Timestamp =
+MAX(factelectricitydemand[collected_at])
+
+
+49. Latest Observation Timestamp
+Latest Observation Timestamp =
+MAX(factelectricitydemand[observation_timestamp])
+
+
+50. Data Age in Days
+Data Age in Days =
+IF(
+    NOT ISBLANK([Latest Collection Timestamp]),
+    DATEDIFF(
+        [Latest Collection Timestamp],
+        NOW(),
+        DAY
+    )
+)
+
+
+9. Demand ranking and comparison
+51. Peak Demand Ranking by State
+State Peak Rank =
+IF(
+    ISINSCOPE(dimstate[state_name]),
+    RANKX(
+        ALLSELECTED(dimstate[state_name]),
+        [Maximum Peak MW],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+
+52. Average Demand Ranking by State
+State Average Demand Rank =
+IF(
+    ISINSCOPE(dimstate[state_name]),
+    RANKX(
+        ALLSELECTED(dimstate[state_name]),
+        [Average Demand MW],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+
+53. Demand Difference from Overall Average
+Demand Difference from Average MW =
+[Average Demand MW]
+    - CALCULATE(
+        [Average Demand MW],
+        REMOVEFILTERS(dimstate)
+    )
+
+
+54. Demand Percentage of Selected Total
+Demand Share % =
+DIVIDE(
+    [Total Demand MW],
+    CALCULATE(
+        [Total Demand MW],
+        ALLSELECTED(dimstate[state_name])
+    ),
+    0
+) * 100
+
+
+10. Dynamic dashboard titles
+55. Selected State
+Selected State =
+SELECTEDVALUE(
+    dimstate[state_name],
+    "All States"
+)
+
+
+56. Selected Year
+Selected Year =
+SELECTEDVALUE(
+    dimdate[year],
+    "All Years"
+)
+
+
+57. Dashboard Title
+Dashboard Title =
+"Electricity Demand Analysis - "
+    & [Selected State]
+
+
+58. Selected Source
+Selected Source =
+SELECTEDVALUE(
+    dimsource[source_name],
+    "All Sources"
+)
+
+
+11. Additional useful dashboard KPIs
+59. Total Actual Demand Records
+Valid Demand Records =
+CALCULATE(
+    COUNTROWS(factelectricitydemand),
+    factelectricitydemand[demand_mw] <> BLANK()
+)
+
+
+60. Average Demand per State
+Average Demand per State MW =
+AVERAGEX(
+    FILTER(
+        VALUES(dimstate[state_key]),
+        dimstate[geography_type] <> "Aggregate"
+            && dimstate[state_name] <> "Unknown"
+    ),
+    [Average Demand MW]
+)
+
+
+61. Highest Recorded Peak by State
+Highest State Peak MW =
+MAXX(
+    FILTER(
+        VALUES(dimstate[state_name]),
+        CALCULATE(
+            SELECTEDVALUE(dimstate[geography_type])
+        ) <> "Aggregate"
+            && dimstate[state_name] <> "Unknown"
+    ),
+    [Maximum Peak MW]
+)
+
+
+62. Demand Status
+Demand Status =
+IF(
+    ISBLANK([Total Demand MW]),
+    "No Data",
+    "Data Available"
+)
+
+
+63. Peak Demand Status
+Peak Demand Status =
+IF(
+    ISBLANK([Maximum Peak MW]),
+    "No Peak Data",
+    "Peak Data Available"
+)
+
+
+64. Selected Year – Dashboard Label
+Selected Year Label =
+IF(
+    HASONEVALUE(dimdate[year]),
+    FORMAT(MAX(dimdate[year]), "0"),
+    "All Years"
+)

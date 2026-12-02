@@ -1,0 +1,27 @@
+Business  Questions 
+
+1. Overall Electricity Demand Analysis
+What is the total electricity demand across all available states?
+What is the average electricity demand across the available records?
+What are the highest and lowest electricity demand values recorded?
+How does actual electricity demand compare with peak demand?
+2. State-wise Electricity Demand Analysis
+Which states have the highest electricity demand?
+Which states have the lowest electricity demand?
+How does electricity demand vary across different states?
+Which states have recorded the highest peak electricity demand?
+Which states show the greatest difference between average demand and peak demand?
+3. Time-based Electricity Demand Analysis
+How does electricity demand change across different dates?
+On which dates was the highest electricity demand recorded?
+How does average electricity demand vary from day to day?
+How does peak electricity demand change over the available period?
+4. Grid Frequency Analysis
+What is the average grid frequency across all available observations?
+What are the highest and lowest grid frequency readings recorded?
+How does grid frequency vary across different states?
+Which states show the greatest variation in grid frequency?
+5. Data Source and Data Quality Analysis
+How many electricity records are available from each data source?
+How does data availability vary across different states and sources?
+Are there any missing, inconsistent or unusual values in electricity demand, peak demand and grid frequency?

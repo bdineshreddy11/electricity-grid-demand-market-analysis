@@ -34,7 +34,7 @@ normalized_collection = db["electricity_normalized"]
 audit_collection = db["pipeline_audit_log"]
 rejected_collection = db["rejected_electricity_data"]
 
-EXPORT_DIR = Path("exports")
+EXPORT_DIR = Path("D:/electricity-grid-demand-market-analysis/Data/Reports")
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 CONSOLIDATED_EXCEL_PATH = EXPORT_DIR / "electricity_cleaning_audit.xlsx"
 

@@ -64,18 +64,18 @@ Manual analysis of these records can be time-consuming and makes it harder to ob
 
 ## 🔷 02 | TECHNOLOGY STACK
 
-<div align="center">
+<div align="left">
 
 | Technology | Application |
 |:---:|---|
-| 🐍 **Python** | API integration, data cleaning and automation |
-| 🌐 **India Energy Atlas API** | Electricity demand data collection |
-| 🍃 **MongoDB** | Raw data storage |
-| 🐬 **MySQL** | Staging and analytical database |
-| 💻 **SQL** | Business analysis and data validation |
-| ⭐ **Star Schema** | Analytical data modelling |
-| 📊 **Power BI** | Interactive dashboard development |
-| 🧮 **DAX** | KPI and analytical calculations |
+| **Python** | API integration, data cleaning and automation |
+| **India Energy Atlas API** | Electricity demand data collection |
+| **MongoDB** | Raw data storage |
+| **MySQL** | Staging and analytical database |
+| **SQL** | Business analysis and data validation |
+| **Star Schema** | Analytical data modelling |
+| **Power BI** | Interactive dashboard development |
+| **DAX** | KPI and analytical calculations |
 
 </div>
 
@@ -87,17 +87,17 @@ The project follows a structured data pipeline from API collection to business i
 
 ```mermaid
 flowchart TD
-    A["🌐 India Energy Atlas API"]
-    B["🐍 Python Data Collection"]
-    C[("🍃 MongoDB Raw Data")]
-    D["🧹 Python Cleaning & Transformation"]
-    E[("🐬 MySQL Staging")]
-    F["⚙️ Stored Procedure"]
-    G[("⭐ MySQL Star Schema")]
-    H["💻 SQL Business Analysis"]
-    I["📊 Power BI Data Model"]
-    J["🧮 DAX Measures & KPIs"]
-    K["📈 Interactive Dashboard"]
+    A[" India Energy Atlas API"]
+    B[" Python Data Collection"]
+    C[(" MongoDB Raw Data")]
+    D["Python Cleaning & Transformation"]
+    E[(" MySQL Staging")]
+    F[" Stored Procedure"]
+    G[(" MySQL Star Schema")]
+    H[" SQL Business Analysis"]
+    I[" Power BI Data Model"]
+    J[" DAX Measures & KPIs"]
+    K[" Interactive Dashboard"]
 
     A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K
 
@@ -221,21 +221,49 @@ The following screenshots showcase the four interactive dashboard sections.
 
 **Important:** Save your actual Power BI screenshots in the `assets/dashboard/` folder using the filenames below. The images will then appear automatically in this README.
 
+
+## 🔷 05 | DASHBOARD 
+
 ### 📈 01. Demand Trend Analysis
 
-<img src="assets/dashboard/01-demand-trend.png" alt="Demand Trend Analysis Dashboard" width="100%"/>
+<table border="4" cellpadding="8" cellspacing="0">
+<tr>
+<td align="center" bordercolor="#2878B5">
+<img src="Outputs/Demand_Analysis.png" alt="Demand Trend Analysis Dashboard" width="100%">
+</td>
+</tr>
+</table>
 
 ### 🗺️ 02. State Performance Analysis
 
-<img src="assets/dashboard/02-state-performance.png" alt="State Performance Analysis Dashboard" width="100%"/>
+<table border="2" cellpadding="8" cellspacing="0">
+<tr>
+<td align="center" bordercolor="#16A085">
+<img src="Outputs/State_wise_Analysis.png" alt="State Performance Analysis Dashboard" width="100%">
+</td>
+</tr>
+</table>
 
 ### ⚡ 03. Peak Demand Analysis
 
-<img src="assets/dashboard/03-peak-demand.png" alt="Peak Demand Analysis Dashboard" width="100%"/>
+<table border="2" cellpadding="8" cellspacing="0">
+<tr>
+<td align="center" bordercolor="#E0A020">
+<img src="Outputs/Peak_Demand.png" alt="Peak Demand Analysis Dashboard" width="100%">
+</td>
+</tr>
+</table>
 
 ### 🔍 04. Source Analysis
 
-<img src="assets/dashboard/04-source-analysis.png" alt="Source Analysis Dashboard" width="100%"/>
+<table border="2" cellpadding="8" cellspacing="0">
+<tr>
+<td align="center" bordercolor="#34495E">
+<img src="Outputs/Source_Analysis.png" alt="Source Analysis Dashboard" width="100%">
+</td>
+</tr>
+</table>
+
 
 ---
 
